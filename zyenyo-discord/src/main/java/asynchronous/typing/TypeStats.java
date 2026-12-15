@@ -199,9 +199,12 @@ public class TypeStats implements Runnable
 		AggregateIterable<Document> topPlays = Database.getTopPlays(idStr, "wpm", Integer.MAX_VALUE, true);
 		Map<Integer, Integer> buckets = new TreeMap<>(Collections.reverseOrder());
 		
+		String prompt;
 		for (Document currentPlay : topPlays)
 		{
-			int wpm = (int) (Math.floor(currentPlay.getDouble("wpm") / 10) * 10);
+			prompt = currentPlay.getString("prompt");
+			if (prompt == null || prompt.isBlank() || prompt.equals("null")) {continue;}
+			int wpm = (int) (currentPlay.getDouble("wpm") / 10) * 10;
 			buckets.merge(wpm, 1, Integer::sum);
 		}
 		
