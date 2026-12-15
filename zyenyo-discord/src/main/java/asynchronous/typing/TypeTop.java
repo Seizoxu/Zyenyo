@@ -11,6 +11,7 @@ import com.mongodb.client.AggregateIterable;
 
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
+import zyenyo.BotConfig;
 import zyenyo.Database;
 
 public class TypeTop implements Runnable
@@ -74,7 +75,7 @@ public class TypeTop implements Runnable
 			}
 		}
 		
-		AggregateIterable<Document> plays = Database.getTopPlays(userId, sortBy, 100, isDescending);
+		AggregateIterable<Document> plays = Database.getTopPlays(userId, sortBy, 1000, isDescending);
 
 		EmbedBuilder embed = new EmbedBuilder()
 				.setTitle("TypeTop for " + messageAuthorName);
@@ -122,10 +123,10 @@ public class TypeTop implements Runnable
 		int pageNumber = 1;
 		try
 		{
-			pageNumberArg = args[ Arrays.asList(args).indexOf(cmd) + 1];
+			pageNumberArg = args[Arrays.asList(args).indexOf(cmd) + 1];
 			pageNumber = Integer.parseInt(pageNumberArg);
 			
-			if (pageNumber > 20) {return 1;}
+			if (pageNumber > BotConfig.NUM_PROMPTS/5+1) {return 1;}
 		}
 		catch(Exception e)
 		{
