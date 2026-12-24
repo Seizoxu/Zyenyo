@@ -88,7 +88,7 @@ public abstract class TypingTestTemplate extends ListenerAdapter implements Runn
 
 		// Send result.
 		sendResult(
-				event.getChannel(),
+				event.getMessage(),
 				new TypingSubmission(
 						userID,
 						userTag,
@@ -135,23 +135,13 @@ public abstract class TypingTestTemplate extends ListenerAdapter implements Runn
 	/**
 	 * Sends an individual prompt completion result whenever
 	 * a user successfully finishes an active prompt.
-	 * @param channel
+	 * @param message
 	 * @param submission
-	 * @param timeTakenMillis
 	 */
-	protected void sendResult(MessageChannel channel, TypingSubmission submission)
+	protected void sendResult(Message message, TypingSubmission submission)
 	{
 		submissions.addSubmission(submission);
-		channel.sendMessage(
-				String.format(
-						"<@%s> has completed the prompt in **`%.3f` seconds `[%.2f WPM]`**, "
-						+ "with an accuracy of **`%.2f%%`**.%nTyping Points: **`%.2f TP`**.",
-						submission.userID(),
-						submission.timeTakenMillis()/1000,
-						submission.wordsPerMinute(),
-						submission.accuracy(),
-						submission.typingPoints()))
-		.queue();
+		message.addReaction("\u2705").queue();
 	}
 	
 	
